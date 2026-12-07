@@ -4,6 +4,10 @@
 
 **Version courte, 3 diapositives (contexte, problématique, résultat : 72,7 en validation, 70,0 sur le test) : <https://claude.ai/artifact/EkJBk5ZRavdAFZujPqppCs>**
 
+**Fichiers PowerPoint** (exports, dans [`presentations/`](presentations/)) :
+- [`Presentation_complete_19_slides.pptx`](presentations/Presentation_complete_19_slides.pptx)
+- [`Presentation_3_slides.pptx`](presentations/Presentation_3_slides.pptx) et [`Presentation_3_slides_v2.pptx`](presentations/Presentation_3_slides_v2.pptx)
+
 Il contient les notes de l'orateur. On peut l'exporter en PowerPoint ou en PDF depuis *Partager › Exporter*. Les figures sont celles de [`docs/figures/`](figures/).
 
 | # | Diapositive | Contenu |
