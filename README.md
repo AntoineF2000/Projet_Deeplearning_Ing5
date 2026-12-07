@@ -1,3 +1,5 @@
+**Groupe : Aifoute · Benatar · Amedeo · Ferrer — Ing5App**
+
 # Projet Deep Learning ING5 : émotions dans les conversations (MELD)
 
 Reproduction et dépassement, **en texte seul**, de l'article **UniMER** (EMNLP 2026) sur le corpus **MELD** (dialogues de *Friends*, 7 émotions), avec des LLM affinés par **LoRA** :
