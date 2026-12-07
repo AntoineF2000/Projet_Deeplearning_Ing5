@@ -1,0 +1,129 @@
+{
+  "best_step": 500,
+  "select": "wf1",
+  "history": [
+    {
+      "step": 100,
+      "epoch": 1,
+      "train_loss": 1.7374721201260885,
+      "dev": {
+        "accuracy": 0.47520288548241657,
+        "weighted_f1": 0.5001789874734953,
+        "macro_f1": 0.3819890826138689
+      }
+    },
+    {
+      "step": 200,
+      "epoch": 1,
+      "train_loss": 1.6058695435523986,
+      "dev": {
+        "accuracy": 0.5770964833183048,
+        "weighted_f1": 0.6180158469370272,
+        "macro_f1": 0.5006696290937253
+      }
+    },
+    {
+      "step": 300,
+      "epoch": 2,
+      "train_loss": 1.2729631602764129,
+      "dev": {
+        "accuracy": 0.6330027051397655,
+        "weighted_f1": 0.6437922951814806,
+        "macro_f1": 0.5242571407212819
+      }
+    },
+    {
+      "step": 400,
+      "epoch": 2,
+      "train_loss": 1.2325298603375752,
+      "dev": {
+        "accuracy": 0.678990081154193,
+        "weighted_f1": 0.678277852382749,
+        "macro_f1": 0.5560777879897394
+      }
+    },
+    {
+      "step": 500,
+      "epoch": 3,
+      "train_loss": 0.9230758184194565,
+      "dev": {
+        "accuracy": 0.6825969341749324,
+        "weighted_f1": 0.6786229421794455,
+        "macro_f1": 0.5548736380353734
+      }
+    },
+    {
+      "step": 600,
+      "epoch": 3,
+      "train_loss": 0.8931737033526103,
+      "dev": {
+        "accuracy": 0.6807935076645627,
+        "weighted_f1": 0.6749237568765495,
+        "macro_f1": 0.5546686990297277
+      }
+    }
+  ],
+  "skipped_steps": 0,
+  "minutes": 215.0151809255282,
+  "dev": {
+    "accuracy": 0.6825969341749324,
+    "weighted_f1": 0.6786229421794455,
+    "macro_f1": 0.5548736380353734,
+    "per_class_f1": {
+      "neutral": 0.8052738336713996,
+      "anger": 0.5870307167235495,
+      "disgust": 0.36065573770491804,
+      "fear": 0.28205128205128205,
+      "joy": 0.6442953020134228,
+      "sadness": 0.5297297297297298,
+      "surprise": 0.6750788643533123
+    }
+  },
+  "test": {
+    "accuracy": 0.6720306513409962,
+    "weighted_f1": 0.6701556846539881,
+    "macro_f1": 0.5258908174973923,
+    "per_class_f1": {
+      "neutral": 0.7960552268244576,
+      "anger": 0.5511811023622047,
+      "disgust": 0.3546099290780142,
+      "fear": 0.29357798165137616,
+      "joy": 0.6471337579617834,
+      "sadness": 0.4343163538873995,
+      "surprise": 0.6043613707165109
+    }
+  },
+  "args": {
+    "preset": "improved",
+    "model": "IFM/K2-Horizon-7B",
+    "revision": null,
+    "data": "/kaggle/working/MELD/data/MELD/",
+    "out": "/kaggle/working/C_prompt_lastutt_s789",
+    "fmt": "prompt",
+    "k": 40,
+    "future": 0,
+    "pooling": "last+utt",
+    "exclude_bos": 1,
+    "layer": -1,
+    "weight_power": 0.5,
+    "ls": 0.1,
+    "kl": 0.0,
+    "batch": 8,
+    "acc": 3,
+    "eval_batch": 24,
+    "lr": 0.0001,
+    "head_lr": 0.001,
+    "warmup": 0.06,
+    "epochs": 3,
+    "select": "wf1",
+    "eval_every": 100,
+    "patience": 3,
+    "max_len": 1024,
+    "lora_r": 64,
+    "lora_dropout": 0.05,
+    "no_gc": false,
+    "seed": 789,
+    "max_hours": 3.0,
+    "debug": 0
+  }
+}

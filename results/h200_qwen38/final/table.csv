@@ -1,0 +1,10 @@
+système,dev wF1,CV dev wF1,Accuracy,wF1,mF1
+C_prompt_lastutt_s789,67.86,,67.2,67.02,52.59
+qwen38_27b_bf16,72.68,,70.61,70.02,56.12
+Ensemble uniforme,72.68,72.68,70.61,70.02,56.12
+Ensemble uniforme + biais,73.56,71.67,70.57,70.1,55.83
+Ensemble pondéré,72.68,71.69,70.61,70.02,56.12
+Ensemble pondéré + biais,73.56,71.15,70.57,70.1,55.83
+FINAL = uniforme (meilleur en CV),72.68,72.68,70.61,70.02,56.12
+"Article, texte seul (tableau 7)",,,69.9,69.3,54.6
+"Article, texte + vidéo, graine 42",,,71.1,70.7,58.7

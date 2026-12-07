@@ -1,0 +1,15 @@
+membres retenus : ['C_prompt_lastutt_s789', 'qwen38_27b_bf16']
+                                   dev wF1  CV dev wF1  Accuracy   wF1   mF1
+système                                                                     
+C_prompt_lastutt_s789                 67.9         NaN      67.2  67.0  52.6
+qwen38_27b_bf16                       72.7         NaN      70.6  70.0  56.1
+Ensemble uniforme                     72.7        72.7      70.6  70.0  56.1
+Ensemble uniforme + biais             73.6        71.7      70.6  70.1  55.8
+Ensemble pondéré                      72.7        71.7      70.6  70.0  56.1
+Ensemble pondéré + biais              73.6        71.2      70.6  70.1  55.8
+FINAL = uniforme (meilleur en CV)     72.7        72.7      70.6  70.0  56.1
+Article, texte seul (tableau 7)        NaN         NaN      69.9  69.3  54.6
+Article, texte + vidéo, graine 42      NaN         NaN      71.1  70.7  58.7
+
+FINAL : wF1 test 70.0 (IC 95 % bootstrap [68.3 ; 71.9])
+poids : {'qwen38_27b_bf16': 1.0} | biais : [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]

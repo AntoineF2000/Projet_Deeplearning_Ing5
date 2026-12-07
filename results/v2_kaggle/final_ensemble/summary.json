@@ -1,0 +1,109 @@
+{
+  "weights": {
+    "C_prompt_lastutt_s789": 0.5,
+    "paper_s42_ep3": 0.25,
+    "B_paper_fut2_s456": 0.25
+  },
+  "bias": {
+    "neutral": 0.0,
+    "anger": 0.4000000000000017,
+    "disgust": 0.4000000000000017,
+    "fear": -0.9999999999999996,
+    "joy": -0.29999999999999893,
+    "sadness": 0.0,
+    "surprise": -0.09999999999999876
+  },
+  "table": [
+    {
+      "syst\u00e8me": "A_paper_s123",
+      "dev wF1": 25.23,
+      "Accuracy": 48.12,
+      "wF1": 31.27,
+      "mF1": 9.28
+    },
+    {
+      "syst\u00e8me": "  A_paper_s123 + calibration",
+      "dev wF1": 25.23,
+      "Accuracy": 48.12,
+      "wF1": 31.27,
+      "mF1": 9.28
+    },
+    {
+      "syst\u00e8me": "B_paper_fut2_s456",
+      "dev wF1": 25.23,
+      "Accuracy": 48.12,
+      "wF1": 31.28,
+      "mF1": 9.28
+    },
+    {
+      "syst\u00e8me": "  B_paper_fut2_s456 + calibration",
+      "dev wF1": 26.54,
+      "Accuracy": 42.22,
+      "wF1": 31.35,
+      "mF1": 11.04
+    },
+    {
+      "syst\u00e8me": "C_prompt_lastutt_s789",
+      "dev wF1": 67.86,
+      "Accuracy": 67.2,
+      "wF1": 67.02,
+      "mF1": 52.59
+    },
+    {
+      "syst\u00e8me": "  C_prompt_lastutt_s789 + calibration",
+      "dev wF1": 68.86,
+      "Accuracy": 68.16,
+      "wF1": 67.89,
+      "mF1": 53.74
+    },
+    {
+      "syst\u00e8me": "paper_s42_ep3",
+      "dev wF1": 65.06,
+      "Accuracy": 65.9,
+      "wF1": 66.88,
+      "mF1": 52.71
+    },
+    {
+      "syst\u00e8me": "  paper_s42_ep3 + calibration",
+      "dev wF1": 68.2,
+      "Accuracy": 67.78,
+      "wF1": 67.23,
+      "mF1": 51.26
+    },
+    {
+      "syst\u00e8me": "Ensemble uniforme des 4 runs K2",
+      "dev wF1": 68.79,
+      "Accuracy": 69.31,
+      "wF1": 68.34,
+      "mF1": 54.33
+    },
+    {
+      "syst\u00e8me": "Ensemble glouton (dev)",
+      "dev wF1": 69.59,
+      "Accuracy": 68.89,
+      "wF1": 68.43,
+      "mF1": 53.54
+    },
+    {
+      "syst\u00e8me": "FINAL : ensemble glouton + calibration",
+      "dev wF1": 70.38,
+      "Accuracy": 68.85,
+      "wF1": 68.36,
+      "mF1": 53.51
+    },
+    {
+      "syst\u00e8me": "Article, texte seul (tableau 7)",
+      "dev wF1": NaN,
+      "Accuracy": 69.9,
+      "wF1": 69.3,
+      "mF1": 54.6
+    },
+    {
+      "syst\u00e8me": "Article, texte + vid\u00e9o, graine 42",
+      "dev wF1": NaN,
+      "Accuracy": 71.1,
+      "wF1": 70.7,
+      "mF1": 58.7
+    }
+  ]
+}

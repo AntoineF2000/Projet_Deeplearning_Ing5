@@ -1,0 +1,109 @@
+{
+  "best_step": 100,
+  "select": "wf1",
+  "history": [
+    {
+      "step": 100,
+      "epoch": 1,
+      "train_loss": 2.047790795962016,
+      "dev": {
+        "accuracy": 0.4238052299368801,
+        "weighted_f1": 0.2522969703234118,
+        "macro_f1": 0.08504478422147833
+      }
+    },
+    {
+      "step": 200,
+      "epoch": 1,
+      "train_loss": 2.0326202297210694,
+      "dev": {
+        "accuracy": 0.4238052299368801,
+        "weighted_f1": 0.2522969703234118,
+        "macro_f1": 0.08504478422147833
+      }
+    },
+    {
+      "step": 300,
+      "epoch": 2,
+      "train_loss": 2.032460541725159,
+      "dev": {
+        "accuracy": 0.4238052299368801,
+        "weighted_f1": 0.2522969703234118,
+        "macro_f1": 0.08504478422147833
+      }
+    },
+    {
+      "step": 400,
+      "epoch": 2,
+      "train_loss": 2.0393521785736084,
+      "dev": {
+        "accuracy": 0.4238052299368801,
+        "weighted_f1": 0.2522969703234118,
+        "macro_f1": 0.08504478422147833
+      }
+    }
+  ],
+  "skipped_steps": 0,
+  "minutes": 126.69011014699936,
+  "dev": {
+    "accuracy": 0.4238052299368801,
+    "weighted_f1": 0.2522969703234118,
+    "macro_f1": 0.08504478422147833,
+    "per_class_f1": {
+      "neutral": 0.5953134895503484,
+      "anger": 0.0,
+      "disgust": 0.0,
+      "fear": 0.0,
+      "joy": 0.0,
+      "sadness": 0.0,
+      "surprise": 0.0
+    }
+  },
+  "test": {
+    "accuracy": 0.4812260536398467,
+    "weighted_f1": 0.3127658076955485,
+    "macro_f1": 0.09284790242099428,
+    "per_class_f1": {
+      "neutral": 0.6499353169469599,
+      "anger": 0.0,
+      "disgust": 0.0,
+      "fear": 0.0,
+      "joy": 0.0,
+      "sadness": 0.0,
+      "surprise": 0.0
+    }
+  },
+  "args": {
+    "preset": "paper",
+    "model": "IFM/K2-Horizon-7B",
+    "revision": null,
+    "data": "/kaggle/working/MELD/data/MELD/",
+    "out": "/kaggle/working/B_paper_fut2_s456",
+    "fmt": "paper",
+    "k": 40,
+    "future": 2,
+    "pooling": "proto",
+    "exclude_bos": 0,
+    "layer": -1,
+    "weight_power": 0.5,
+    "ls": 0.15,
+    "kl": 0.02,
+    "batch": 8,
+    "acc": 3,
+    "eval_batch": 24,
+    "lr": 0.0001,
+    "head_lr": 0.001,
+    "warmup": 0.1,
+    "epochs": 3,
+    "select": "wf1",
+    "eval_every": 100,
+    "patience": 3,
+    "max_len": 1024,
+    "lora_r": 64,
+    "lora_dropout": 0.05,
+    "no_gc": false,
+    "seed": 456,
+    "max_hours": 3.0,
+    "debug": 0
+  }
+}

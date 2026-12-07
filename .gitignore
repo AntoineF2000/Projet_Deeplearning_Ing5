@@ -1,0 +1,17 @@
+# poids de modèles (trop lourds pour GitHub)
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+# données et sorties temporaires
+MELD/
+meld_raw/
+meld_wav/
+*.tar.gz
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+aenv/
+.env

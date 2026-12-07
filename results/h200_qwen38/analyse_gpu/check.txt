@@ -1,0 +1,2 @@
+dev: recalculé acc 0.7313 wF1 0.7257 | run acc 0.7322 wF1 0.7268
+test: recalculé acc 0.7057 wF1 0.7002 | run acc 0.7061 wF1 0.7002

@@ -1,0 +1,13 @@
+# figures et analyse locale
+numpy
+pandas
+scikit-learn
+matplotlib
+# entraînement (GPU)
+torch
+transformers==5.15.0
+peft>=0.18
+accelerate>=1.2
+bitsandbytes>=0.46.1   # QLoRA 4 bits (Kaggle T4)
+flash-linear-attention  # noyaux rapides Qwen3.8 (Gated DeltaNet)
+tqdm

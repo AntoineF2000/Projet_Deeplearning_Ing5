@@ -1,0 +1,104 @@
+{
+  "members": [
+    "C_prompt_lastutt_s789",
+    "qwen38_27b_bf16"
+  ],
+  "strategy": "uniforme",
+  "cv_dev_wf1": {
+    "uniforme": 0.7267873194760524,
+    "uniforme + biais": 0.7166536837576122,
+    "pond\u00e9r\u00e9": 0.7169466715701731,
+    "pond\u00e9r\u00e9 + biais": 0.7115323978087637
+  },
+  "weights": {
+    "C_prompt_lastutt_s789": 0.0,
+    "qwen38_27b_bf16": 1.0
+  },
+  "bias": {
+    "neutral": 0.0,
+    "anger": 0.0,
+    "disgust": 0.0,
+    "fear": 0.0,
+    "joy": 0.0,
+    "sadness": 0.0,
+    "surprise": 0.0
+  },
+  "test_wf1_ci95": [
+    68.27343503772806,
+    71.93140356737767
+  ],
+  "table": [
+    {
+      "syst\u00e8me": "C_prompt_lastutt_s789",
+      "dev wF1": 67.86,
+      "CV dev wF1": NaN,
+      "Accuracy": 67.2,
+      "wF1": 67.02,
+      "mF1": 52.59
+    },
+    {
+      "syst\u00e8me": "qwen38_27b_bf16",
+      "dev wF1": 72.68,
+      "CV dev wF1": NaN,
+      "Accuracy": 70.61,
+      "wF1": 70.02,
+      "mF1": 56.12
+    },
+    {
+      "syst\u00e8me": "Ensemble uniforme",
+      "dev wF1": 72.68,
+      "CV dev wF1": 72.68,
+      "Accuracy": 70.61,
+      "wF1": 70.02,
+      "mF1": 56.12
+    },
+    {
+      "syst\u00e8me": "Ensemble uniforme + biais",
+      "dev wF1": 73.56,
+      "CV dev wF1": 71.67,
+      "Accuracy": 70.57,
+      "wF1": 70.1,
+      "mF1": 55.83
+    },
+    {
+      "syst\u00e8me": "Ensemble pond\u00e9r\u00e9",
+      "dev wF1": 72.68,
+      "CV dev wF1": 71.69,
+      "Accuracy": 70.61,
+      "wF1": 70.02,
+      "mF1": 56.12
+    },
+    {
+      "syst\u00e8me": "Ensemble pond\u00e9r\u00e9 + biais",
+      "dev wF1": 73.56,
+      "CV dev wF1": 71.15,
+      "Accuracy": 70.57,
+      "wF1": 70.1,
+      "mF1": 55.83
+    },
+    {
+      "syst\u00e8me": "FINAL = uniforme (meilleur en CV)",
+      "dev wF1": 72.68,
+      "CV dev wF1": 72.68,
+      "Accuracy": 70.61,
+      "wF1": 70.02,
+      "mF1": 56.12
+    },
+    {
+      "syst\u00e8me": "Article, texte seul (tableau 7)",
+      "dev wF1": NaN,
+      "CV dev wF1": NaN,
+      "Accuracy": 69.9,
+      "wF1": 69.3,
+      "mF1": 54.6
+    },
+    {
+      "syst\u00e8me": "Article, texte + vid\u00e9o, graine 42",
+      "dev wF1": NaN,
+      "CV dev wF1": NaN,
+      "Accuracy": 71.1,
+      "wF1": 70.7,
+      "mF1": 58.7
+    }
+  ]
+}
