@@ -1,6 +1,6 @@
 # Reconnaissance d'émotions dans les conversations (MELD) avec des LLM affinés par LoRA
 
-**Projet Deep Learning, ING5 (ECE)** · Antoine Ferrer · décembre 2026
+**Projet Deep Learning, ING5 (ECE)** · **Groupe : Aifoute · Benatar · Amedeo · Ferrer — Ing5App** · décembre 2026
 
 Reproduction et dépassement, en texte seul, de **UniMER** (*Multilingual Multimodal Emotion Recognition with Prototype-Guided Attention Pooling*, EMNLP 2026) sur le corpus **MELD**, avec un budget de calcul d'étudiant : GPU gratuits de Kaggle (2 × T4), puis une heure de GPU H200 louée sur vast.ai.
 
@@ -273,4 +273,4 @@ L'analyse des erreurs montre que le principal plafond restant est l'information 
 - Modèles : Gemma-3-12B-it (Google), K2-Horizon-7B (IFM), Qwen3.8-27B (Qwen).
 
 ### Déclaration d'usage d'outils d'IA
-Un assistant IA (Claude) a été utilisé pour l'aide au code, à l'organisation des expériences et à la rédaction. Les expériences ont été lancées et les résultats vérifiés par l'auteur.
+Un assistant IA (Claude) a été utilisé pour l'aide au code, à l'organisation des expériences et à la rédaction. Les expériences ont été lancées et les résultats vérifiés par le groupe.
