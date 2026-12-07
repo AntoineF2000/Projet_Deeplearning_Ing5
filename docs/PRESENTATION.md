@@ -1,6 +1,8 @@
-# Présentation (19 diapositives)
+# Présentation
 
-**Diaporama en ligne : <https://claude.ai/artifact/L4ESYq7JX5XUAnT5ebEaLa>**
+**Diaporama complet en ligne : <https://claude.ai/artifact/L4ESYq7JX5XUAnT5ebEaLa>**
+
+**Version courte, 3 diapositives (contexte, problématique, résultat) : <https://claude.ai/artifact/EkJBk5ZRavdAFZujPqppCs>**
 
 Il contient les notes de l'orateur. On peut l'exporter en PowerPoint ou en PDF depuis *Partager › Exporter*. Les figures sont celles de [`docs/figures/`](figures/).
 
