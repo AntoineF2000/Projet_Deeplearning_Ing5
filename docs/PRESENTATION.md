@@ -2,13 +2,13 @@
 
 **Diaporama complet en ligne : <https://claude.ai/artifact/L4ESYq7JX5XUAnT5ebEaLa>**
 
-**Version courte, 3 diapositives (contexte, problématique, résultat) : <https://claude.ai/artifact/EkJBk5ZRavdAFZujPqppCs>**
+**Version courte, 3 diapositives (contexte, problématique, résultat : 72,7 en validation, 70,0 sur le test) : <https://claude.ai/artifact/EkJBk5ZRavdAFZujPqppCs>**
 
 Il contient les notes de l'orateur. On peut l'exporter en PowerPoint ou en PDF depuis *Partager › Exporter*. Les figures sont celles de [`docs/figures/`](figures/).
 
 | # | Diapositive | Contenu |
 |---|---|---|
-| 1 | Titre | Reconnaître les émotions dans les conversations ; 70,0 wF1, +0,7 sur l'article, 58 min de H200 |
+| 1 | Titre | Reconnaître les émotions dans les conversations ; 72,7 wF1 en validation (70,0 sur le test), +0,7 sur l'article (test), 58 min de H200 |
 | 2 | La tâche | Extrait de dialogue MELD, 7 émotions, rôle du contexte, wF1 et mF1 |
 | 3 | Les données | Découpage train / dev / test, déséquilibre des classes, bruit d'annotation |
 | 4 | La référence | UniMER : 70,7 (texte + vidéo), 69,3 (texte seul), 65,6 (sans LoRA) ; notre objectif |
@@ -16,7 +16,7 @@ Il contient les notes de l'orateur. On peut l'exporter en PowerPoint ou en PDF d
 | 6 | Matériel | Kaggle 2 × T4 (QLoRA 4 bits) contre H200 loué (bf16, planning ajusté au temps) |
 | 7 | Parcours | Les 5 étapes, de 60,3 à 70,0 de wF1 |
 | 8 | Leçon d'ingénierie | Les runs effondrés par un « attention sink » (BOS) et la correction |
-| 9 | Résultat final | 70,0 wF1 · 70,6 accuracy · 56,1 mF1 · IC à 95 % [68,3 ; 71,9] |
+| 9 | Résultat final | 72,7 wF1 en validation · test : 70,0 wF1, 70,6 accuracy, 56,1 mF1, IC à 95 % [68,3 ; 71,9] |
 | 10 | Comparaison | Figure 1 : toutes nos étapes face à l'article |
 | 11 | Apprentissage | Figure 2 : meilleur point à 2 époques, début de sur-apprentissage ensuite |
 | 12 | Erreurs | Figure 3 : émotions lues comme « neutre » |

@@ -12,16 +12,20 @@ L'article UniMER affine Gemma-3-12B (LoRA) pour reconnaître l'émotion d'un én
 
 Nous avons d'abord reproduit son protocole sur 2 × T4 (Kaggle) avec deux modèles de base : Gemma-3-12B, puis K2-Horizon-7B. La quantification 4 bits était imposée par la mémoire. Nous avons ensuite corrigé la recette (pooling de l'énoncé cible, poids de classes adoucis, taux d'apprentissage plus élevés), construit des ensembles, puis entraîné **Qwen3.8-27B** en bf16 sur un H200 pendant une heure.
 
-| Système (test MELD) | Accuracy | wF1 | mF1 |
-|---|---|---|---|
-| Gemma-3-12B, QLoRA, Kaggle | 57,5 | 60,3 | 45,0 |
-| K2-Horizon-7B, protocole de l'article | 65,9 | 66,9 | 52,7 |
-| K2-Horizon-7B, recette corrigée (run C) | 67,2 | 67,0 | 52,6 |
-| **Qwen3.8-27B, bf16, H200 (notre meilleur)** | **70,6** | **70,0** | **56,1** |
-| Article : texte seul (ablation) | 69,9 | 69,3 | 54,6 |
-| Article : texte + vidéo (graine 42) | 71,1 | 70,7 | 58,7 |
+> **Résultat principal : 72,7 de F1 pondéré en validation et 70,0 sur le test officiel**, en texte seul, avec Qwen3.8-27B affiné par LoRA (58 min sur un H200).
 
-**Notre meilleur modèle, en texte seul, dépasse le résultat texte seul de l'article sur les trois métriques.** Il est à 0,7 point de wF1 de son système complet, qui utilise aussi la vidéo. Les deux chiffres de l'article tombent dans notre intervalle de confiance à 95 % ([68,3 ; 71,9] en wF1), donc l'écart n'est pas significatif.
+| Système | wF1 **validation** (dev) | Accuracy test | wF1 test | mF1 test |
+|---|---|---|---|---|
+| Gemma-3-12B, QLoRA, Kaggle | 62,0 | 57,5 | 60,3 | 45,0 |
+| K2-Horizon-7B, protocole de l'article | 65,1 | 65,9 | 66,9 | 52,7 |
+| K2-Horizon-7B, recette corrigée (run C) | 67,9 | 67,2 | 67,0 | 52,6 |
+| **Qwen3.8-27B, bf16, H200 (notre meilleur)** | **72,7** | **70,6** | **70,0** | **56,1** |
+| Article : texte seul (ablation) | non publié | 69,9 | 69,3 | 54,6 |
+| Article : texte + vidéo (graine 42) | non publié | 71,1 | 70,7 | 58,7 |
+
+La validation (dev, 1 109 énoncés) a servi à choisir le checkpoint de chaque run, d'où un score un peu optimiste. L'article ne publie aucun score de validation, seulement des scores de test : **toute comparaison avec lui se fait donc sur le test**.
+
+**Sur le test, notre meilleur modèle, en texte seul, dépasse le résultat texte seul de l'article sur les trois métriques.** Il est à 0,7 point de wF1 de son système complet, qui utilise aussi la vidéo. Les deux chiffres de l'article tombent dans notre intervalle de confiance à 95 % ([68,3 ; 71,9] en wF1), donc l'écart n'est pas significatif.
 
 ![Comparaison des systèmes](figures/fig1_comparaison_systemes.png)
 
@@ -156,7 +160,7 @@ L'explication la plus probable tient au premier token (BOS). Dans un modèle cau
 
 ![Courbes dev](figures/fig2_courbes_dev.png)
 
-Le wF1 dev culmine à **72,7** après 2 époques, puis baisse légèrement à l'époque 3 (72,0). Pendant ce temps, la perte d'entraînement continue de descendre (de 1,18 à 0,85) : c'est un début de sur-apprentissage, et la sélection sur dev l'évite. Le F1 macro dev se stabilise autour de 60–61.
+Le wF1 de **validation** culmine à **72,7** après 2 époques, puis baisse légèrement à l'époque 3 (72,0). Pendant ce temps, la perte d'entraînement continue de descendre (de 1,18 à 0,85) : c'est un début de sur-apprentissage, et la sélection sur dev l'évite. Le F1 macro dev se stabilise autour de 60–61.
 
 ![Perte d'entraînement](figures/fig2b_perte_entrainement.png)
 
@@ -227,7 +231,7 @@ Le modèle est **bien calibré** : sa confiance moyenne (0,68) est proche de son
 - **Texte seul.** Ni l'audio ni la vidéo ne sont utilisés. Le pipeline audio (emotion2vec, puis fusion tardive) est prêt dans `src/h100/audio_feats.py`, mais n'a pas tourné faute de disque sur l'instance.
 - **Une seule graine.** L'article rapporte ±0,5 wF1 d'écart-type entre graines. Notre écart avec lui est du même ordre, donc non significatif.
 - **Protocole différent sur certains points** : autre modèle de base, prompt de tâche, pooling différent du pooling par prototypes. C'est une comparaison de systèmes, pas une ablation pure.
-- **Dev utilisé pour tous les choix** (checkpoint, ensemble) : le score dev (72,7) est optimiste ; seul le test (70,0) compte.
+- **Validation utilisée pour tous les choix** (checkpoint, ensemble) : le score de validation (72,7) est donc un peu optimiste ; la comparaison avec l'article se fait sur le test (70,0), seul score qu'il publie.
 
 ## 8. Pistes
 
@@ -253,7 +257,7 @@ L'adaptateur LoRA final (1,74 Go) n'est pas dans le dépôt, car GitHub limite l
 
 ## 10. Conclusion
 
-Avec du matériel gratuit puis une heure de GPU louée (~7 $), nous avons reproduit le protocole d'UniMER sur MELD, compris et corrigé ses points faibles dans notre contexte, et obtenu, **en texte seul, 70,0 wF1 et 56,1 mF1 sur le test**. C'est au-dessus de l'ablation texte seul de l'article (69,3 / 54,6), et à portée de son système multimodal (70,7). Les gains viennent, dans l'ordre :
+Avec du matériel gratuit puis une heure de GPU louée (~7 $), nous avons reproduit le protocole d'UniMER sur MELD, compris et corrigé ses points faibles dans notre contexte, et obtenu, **en texte seul, 72,7 de wF1 en validation, et 70,0 de wF1 et 56,1 de mF1 sur le test**. C'est au-dessus de l'ablation texte seul de l'article (69,3 / 54,6), et à portée de son système multimodal (70,7). Les gains viennent, dans l'ordre :
 1. une recette d'entraînement adaptée (pooling de l'énoncé cible, poids de classes adoucis, LR de tête plus élevé, sélection sur le wF1) ;
 2. un modèle de base plus récent et plus grand, entraîné sans quantification.
 

@@ -8,16 +8,19 @@ Reproduction et dépassement, **en texte seul**, de l'article **UniMER** (EMNLP 
 
 ## Résultat principal
 
-| Système (test MELD, 2 610 énoncés) | Accuracy | wF1 | mF1 |
-|---|---|---|---|
-| Gemma-3-12B, QLoRA, Kaggle 2×T4 | 57,5 | 60,3 | 45,0 |
-| K2-Horizon-7B, protocole de l'article | 65,9 | 66,9 | 52,7 |
-| K2-Horizon-7B, recette corrigée | 67,2 | 67,0 | 52,6 |
-| **Qwen3.8-27B, bf16, H200 (58 min)** | **70,6** | **70,0** | **56,1** |
-| Article, texte seul | 69,9 | 69,3 | 54,6 |
-| Article, texte + vidéo | 71,1 | 70,7 | 58,7 |
+> ### 72,7 de F1 pondéré en validation · 70,0 sur le test officiel
+> Qwen3.8-27B affiné par LoRA, **texte seul**, 58 min sur un GPU H200.
 
-Notre meilleur modèle, en **texte seul**, dépasse l'ablation texte seul de l'article sur les trois métriques. Il est à 0,7 point de wF1 de son système multimodal (IC à 95 % : [68,3 ; 71,9]).
+| Système | wF1 **validation** (dev, 1 109) | Accuracy test | wF1 test | mF1 test |
+|---|---|---|---|---|
+| Gemma-3-12B, QLoRA, Kaggle 2×T4 | 62,0 | 57,5 | 60,3 | 45,0 |
+| K2-Horizon-7B, protocole de l'article | 65,1 | 65,9 | 66,9 | 52,7 |
+| K2-Horizon-7B, recette corrigée | 67,9 | 67,2 | 67,0 | 52,6 |
+| **Qwen3.8-27B, bf16, H200 (58 min)** | **72,7** | **70,6** | **70,0** | **56,1** |
+| Article, texte seul | non publié | 69,9 | 69,3 | 54,6 |
+| Article, texte + vidéo | non publié | 71,1 | 70,7 | 58,7 |
+
+La validation (dev) a servi à choisir le meilleur checkpoint de chaque run. L'article ne publie que des scores de test : **la comparaison avec lui se fait sur le test**. Sur ce test, notre meilleur modèle en texte seul dépasse l'ablation texte seul de l'article sur les trois métriques. Il est à 0,7 point de wF1 de son système multimodal (IC à 95 % : [68,3 ; 71,9]).
 
 ![Comparaison des systèmes](docs/figures/fig1_comparaison_systemes.png)
 
